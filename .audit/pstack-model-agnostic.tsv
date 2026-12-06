@@ -1,0 +1,5 @@
+ts	phase	decision	why	evidence	result
+2026-12-06T06:56:57Z	frame	adopted five capability tiers with inherit-parent defaults	A single tier map gives model choices one owner and supports one-model and multi-provider panel setups	skills/setup-pstack/SKILL.md; ~/.agents/pstack-models.md; setup schema probe	provider-agnostic shape validated
+2026-12-06T06:56:59Z	migration	added deterministic substitutions and a residual scan	The script can be rerun after upstream sync and fails when targeted model assumptions remain	scripts/apply-model-agnostic.mjs; archived HEAD baseline-v2	20 files transformed; rerun changed zero files
+2026-12-06T06:57:01Z	verify	validated setup sample, current user config, and multi-provider panel	The canonical config shape must accept defaults and explicit provider choices	node scripts/apply-model-agnostic.mjs --validate-config; setup sample probe	all three config shapes passed
+2026-12-06T06:57:04Z	review	made missing migration markers fail unless the exact migrated block is present	A partial migration must not pass silently	scripts/apply-model-agnostic.mjs:replaceBetween; no-comments report	rerun and residual checks passed

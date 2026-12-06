@@ -64,14 +64,14 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Cross-model review of the trail
 
-Before handing back, spawn a subagent on another vendor's model than the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
+Before handing back, read `review-panel` from `~/.agents/pstack-models.md`. When it has an entry from a provider different from the one that did the work, spawn one reviewer with that entry. The reviewer reads the audit trail and the run's transcript, then flags what the user should inspect. If no distinct provider is configured or the parent provider is unknown, skip this review and report that it was unavailable. Do not describe a same-provider review as cross-provider review.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.
 - Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
 - Gaps the user would otherwise miss on a casual skim.
 
-Every reply for a run that produced a trail ends with an "Attention" section. Lead with the reviewer's model on its own line (`reviewed by <model>`), then list each flag pointing to specific rows or moments. "No flags" is a valid value. The model name is not.
+Every reply for a run that produced a trail ends with an "Attention" section. Lead with `reviewed by <provider/model>` when the configured cross-provider reviewer ran, then list each flag pointing to specific rows or moments. If it did not run, write `cross-provider review unavailable` on its own line and explain why. `No flags` is a valid value.
 
 ## Reviewing the trail
 
