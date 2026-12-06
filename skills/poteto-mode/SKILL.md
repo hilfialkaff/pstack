@@ -27,6 +27,7 @@ The remaining triggers live only here:
 - PR status → the **Babysit** playbook, not Cursor's built-in babysit skill. Landing a green stack → the **Shipping** playbook.
 - Bot review comments → judge each on its merits.
 - Long or unattended work → **show-me-your-work**.
+- Sensitive diff → before opening a PR, run [security-review](../security-review/SKILL.md) when changed code or config touches authentication, authorization, payments, external APIs, webhooks, database queries, user input, secrets, PII, deserialization, or dependencies.
 
 ## Principles
 
