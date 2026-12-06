@@ -1,12 +1,54 @@
 # pstack
 
-## Changes in this fork
+<p align="center"><strong>Standalone mirror of <a href="https://github.com/cursor/plugins/tree/main/pstack">cursor/plugins/pstack</a>, maintained for independent installs.</strong></p>
 
-The upstream README starts below this section. This fork changes model selection in pstack:
+This repository keeps the pstack skills available outside the Cursor plugin marketplace. GitHub Actions syncs it with the upstream pstack folder each day.
 
-- Skills use provider-neutral capability tiers that default to `inherit-parent`.
-- `/setup-pstack` configures one model for every tier or separate provider/model choices, including multi-provider review panels. It writes `~/.agents/pstack-models.md`.
-- `scripts/apply-model-agnostic.mjs` reapplies model-neutral changes to skills and guides after an upstream sync and checks active instructions for provider-specific defaults.
+## Install this mirror
+
+pstack uses the [Agent Skills format](https://agentskills.io). Install this repository with the [`skills` CLI](https://skills.sh):
+
+```bash
+npx skills add hilfialkaff/pstack
+```
+
+The CLI lets you select skills and supported agents. By default, it installs into the current project. Add `--global` to install across projects.
+
+To install every skill globally for common agents, run:
+
+```bash
+npx skills add hilfialkaff/pstack --global --skill '*' \
+  --agent claude-code --agent codex --agent opencode --agent cursor --agent antigravity
+```
+
+Orca is a host, not a `skills` CLI target. Install for the agent Orca launches. For example, select `codex` when Orca runs Codex or `claude-code` when it runs Claude Code.
+
+After the mirror updates, update your installed skills with:
+
+```bash
+npx skills update --global --source hilfialkaff/pstack
+```
+
+The GitHub workflow updates this repository. It does not update skills already installed on your machine.
+
+## What this mirror changes
+
+- `/setup-pstack` uses provider-neutral capability tiers and writes model choices to `~/.agents/pstack-models.md`.
+- `/security-review` is a portable skill for reviewing sensitive diffs, including authentication, secrets, external APIs, and dependencies.
+- The sync workflow reapplies the model and playbook overlays and compiles the custom security review skill.
+- There is no separate monitoring or logging skill. [`/typescript-best-practices`](./skills/typescript-best-practices/SKILL.md) recommends structured telemetry.
+
+## Automatic upstream sync
+
+The [GitHub Actions workflow](./.github/workflows/sync-upstream.yml) checks `cursor/plugins` every day at 07:17 UTC. When the pstack folder changes, it validates the mirror and opens a sync pull request for automatic rebase merge. Conflicts or validation findings require review. When pstack has no changes, the workflow records one daily completion commit in [`SYNC-LOG.md`](./SYNC-LOG.md).
+
+## Original Cursor plugin README
+
+The README below is from the upstream Cursor plugin. Its Cursor and Claude Code plugin commands install the upstream marketplace package. Use the `skills` CLI command above to install this mirror.
+
+---
+
+## About pstack
 
 i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked with millions of lines of code at Meta, Netflix, and Cursor. i'm also on the react core team where i help build and maintain react compiler.
 
