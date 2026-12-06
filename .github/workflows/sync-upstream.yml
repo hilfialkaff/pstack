@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
-  issues: write
 
 concurrency:
   group: pstack-upstream-sync
@@ -38,8 +36,12 @@ jobs:
       - name: Pause while an attention PR is open
         id: pending
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.PSTACK_SYNC_TOKEN }}
         run: |
+          if [ -z "$GH_TOKEN" ]; then
+            printf 'Set the repository Actions secret PSTACK_SYNC_TOKEN to a fine-grained token for pstack.\n' >&2
+            exit 1
+          fi
           count="$(gh pr list --state open --limit 100 --json headRefName,isDraft,labels --jq '[.[] | select(.isDraft and (.headRefName | startswith("sync/upstream-")) and any(.labels[]; .name == "sync-needs-attention"))] | length')"
           blocked=false
           if [ "$count" -gt 0 ]; then blocked=true; fi
@@ -113,7 +115,7 @@ jobs:
       - name: Open or update the sync pull request
         if: steps.pending.outputs.blocked == 'false' && steps.plan.outputs.needed == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.PSTACK_SYNC_TOKEN }}
           SYNC_BRANCH: ${{ steps.prepare.outputs.branch }}
           DISPOSITION: ${{ steps.prepare.outputs.disposition }}
           SOURCE_SHA: ${{ steps.snapshot.outputs.source_sha }}
