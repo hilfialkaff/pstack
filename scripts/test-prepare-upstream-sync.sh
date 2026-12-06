@@ -48,9 +48,9 @@ again="$(bash "$root/scripts/prepare-upstream-sync.sh" 0123456789abcdef012345678
 [[ "$again" == *"disposition=attention"* ]]
 [[ "$branch_tip" == "$(git -C "$tmp/target" rev-parse "origin/$branch")" ]]
 
-git clone --quiet --no-hardlinks "$root" "$tmp/clean-target"
+git clone --quiet --no-hardlinks --branch main "$root" "$tmp/clean-target"
 tar --exclude=.git --exclude=node_modules -cf - -C "$root" . | tar -xf - -C "$tmp/clean-target"
-git init --quiet --bare "$tmp/clean-remote.git"
+git init --quiet --bare --object-format="$(git -C "$root" rev-parse --show-object-format)" "$tmp/clean-remote.git"
 git -C "$tmp/clean-target" config user.name "Sync Test"
 git -C "$tmp/clean-target" config user.email "sync-test@example.invalid"
 git -C "$tmp/clean-target" remote set-url origin "$tmp/clean-remote.git"
