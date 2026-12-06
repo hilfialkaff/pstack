@@ -208,10 +208,6 @@ To change models, rerun __BT__/setup-pstack__BT__ and edit the tiers you want to
 `)],
   ["docs/guide/07-overnight.md", (text) => text.replace("Before the skill hands back its summary, it spawns a reviewer on a different model family to read the trail and the transcript, and the reply ends with an Attention section listing what deserves your scrutiny.", "Before the skill hands back its summary, it uses a configured `review-panel` model from a different provider to read the trail and transcript when available. If no distinct provider is configured, it reports that the review was unavailable. The reply ends with an Attention section listing what deserves your scrutiny.")],
   ["docs/guide/10-recipes-and-pitfalls.md", (text) => text.replace("- **Treating `auto` as a model slug.** `auto` and `inherit-parent` mean \"omit the model field so the subagent inherits the parent chat model.\" [Setup](./01-setup.md) covers the roles.", "- **Treating `inherit-parent` as a model identifier.** It means omit the model field so the subagent uses the current session model. [Setup](./01-setup.md) covers the tiers.")],
-  ["README.md#setup", (text) => text
-    .replace("1. run [`/setup-pstack`](./skills/setup-pstack/SKILL.md), pick a reasoning budget, and choose which models you want.", "1. run [`/setup-pstack`](./skills/setup-pstack/SKILL.md), then choose one model for every tier or separate provider/model identifiers by tier.")
-    .replace("in claude code, `/pstack:setup-pstack` writes your model choices to `~/.claude/rules/pstack-models.md`", "in claude code, `/pstack:setup-pstack` writes your model choices to `~/.agents/pstack-models.md`")
-    .replace("that's it. the other skills are situational, and the mode skill uses them for you as needed. out of the box, code delegates (feature, refactoring, bug fix, perf, hillclimb), prose, and judgment go to opus 5.5 at xhigh, and no role runs above xhigh. outside a review panel, fable 5.2 runs only when you name it or after two opus 5.5 runs of the same brief fail. the default panel is fable 5.2 / opus 5.5 / gemini 4 neon. [`/setup-pstack`](./skills/setup-pstack/SKILL.md) changes any of it.", "that's it. the other skills are situational, and the mode skill uses them for you as needed. every model tier defaults to the current session model. [`/setup-pstack`](./skills/setup-pstack/SKILL.md) lets you choose one model for every tier, separate models by capability, and one or more providers for review panels.")],
 ]);
 
 function replaceBetween(text, start, end, replacement) {
@@ -245,7 +241,7 @@ function replaceModelPolicy(text) {
 function belongsToScope(file) {
   if (scope === "all") return true;
   if (scope === "skills") return file.startsWith("skills/") || file.startsWith("agents/");
-  return file.startsWith("docs/") || file === "README.md";
+  return file.startsWith("docs/");
 }
 
 function applyTransforms(file, source) {
@@ -268,7 +264,6 @@ const activeFiles = [
   ...listMarkdown("skills"),
   ...listMarkdown("docs"),
   ...listMarkdown("agents"),
-  "README.md",
 ].filter((file) => belongsToScope(file));
 
 const violations = [
