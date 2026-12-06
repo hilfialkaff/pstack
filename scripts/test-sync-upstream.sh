@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export SYNC_DATE=2026-12-06
 
 root="$(git rev-parse --show-toplevel)"
 tmp="$(mktemp -d)"
@@ -36,14 +37,28 @@ first="$(bash "$root/scripts/sync-upstream.sh" "$tmp/source" main "$tmp/target" 
 printf '%s\n' "$first"
 [[ "$first" == *"changed=false"* ]]
 [[ "$first" == *"initialized=true"* ]]
+[[ "$first" == *"daily_commit=true"* ]]
 git -C "$tmp/target" ls-remote --exit-code origin refs/heads/upstream >/dev/null
 upstream_before="$(git -C "$tmp/target" rev-parse upstream)"
-[[ "$main_before" == "$(git -C "$tmp/target" rev-parse main)" ]]
+daily_tip="$(git -C "$tmp/target" rev-parse main)"
+[[ "$main_before" != "$daily_tip" ]]
+[[ "$(git -C "$tmp/target" show -s --format=%s main)" == "chore(sync): upstream sync done $SYNC_DATE" ]]
+[[ "$(git -C "$tmp/target" show -s --format='%an <%ae>' main)" == "Sync Test <sync-test@example.invalid>" ]]
+daily_log="$(git -C "$tmp/target" show main:SYNC-LOG.md)"
+expected_row="| $SYNC_DATE | \`$source_sha\` | \`$source_tree\` | \`daily-sync-$SYNC_DATE\` | no pstack changes |"
+[[ "$daily_log" == *"$expected_row"* ]]
 
 second="$(bash "$root/scripts/sync-upstream.sh" "$tmp/source" main "$tmp/target" origin)"
 printf '%s\n' "$second"
 [[ "$second" == *"changed=false"* ]]
+[[ "$second" == *"daily_commit=false"* ]]
+[[ "$daily_tip" == "$(git -C "$tmp/target" rev-parse main)" ]]
 [[ "$upstream_before" == "$(git -C "$tmp/target" rev-parse upstream)" ]]
+
+next_day="$(SYNC_DATE=2026-12-07 bash "$root/scripts/sync-upstream.sh" "$tmp/source" main "$tmp/target" origin)"
+printf '%s\n' "$next_day"
+[[ "$next_day" == *"daily_commit=true"* ]]
+[[ "$(git -C "$tmp/target" show -s --format=%s main)" == "chore(sync): upstream sync done 2026-12-07" ]]
 
 printf 'upstream v2\n' >> "$tmp/source/pstack/README.md"
 printf 'Cursor-only instruction\n' > "$tmp/source/pstack/skills/example/new.md"
