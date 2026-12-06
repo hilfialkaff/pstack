@@ -179,6 +179,6 @@ jobs:
             else
               pr_url="$(gh pr create --base main --head "$SYNC_BRANCH" --title "$title" --body-file "$body_file")"
             fi
-            gh pr merge "$pr_url" --auto --squash
+            gh pr merge "$pr_url" --auto --rebase
           fi
           printf 'Pull request: %s\n' "$pr_url"
