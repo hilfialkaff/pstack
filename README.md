@@ -23,10 +23,16 @@ npx skills add hilfialkaff/pstack --global --skill '*' \
 
 Orca is a host, not a `skills` CLI target. Install for the agent Orca launches. For example, select `codex` when Orca runs Codex or `claude-code` when it runs Claude Code.
 
-After the mirror updates, update your installed skills with:
+After the mirror updates, update a global install with:
 
 ```bash
 npx skills update --global --source hilfialkaff/pstack
+```
+
+For a project install, run this from the project root:
+
+```bash
+npx skills update --project --source hilfialkaff/pstack
 ```
 
 The GitHub workflow updates this repository. It does not update skills already installed on your machine.
