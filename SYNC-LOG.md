@@ -1,0 +1,5 @@
+# Upstream sync log
+
+| Date (UTC) | Source commit | Source pstack tree | Sync branch | Result |
+| --- | --- | --- | --- | --- |
+| 2026-12-06 | `ab87fbc2134ca71833bfb23e44ac4cb398960053` | `defc4895e1ba72b7192d051a9560ee9d0c6ad363` | `upstream` | baseline imported at `e032373` |
