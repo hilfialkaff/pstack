@@ -32,8 +32,8 @@ jobs:
 
       - name: Set Git identity
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "hilfialkaff"
+          git config user.email "hilfialkaff@users.noreply.github.com"
 
       - name: Pause while an attention PR is open
         id: pending
@@ -60,6 +60,9 @@ jobs:
       - name: Update the upstream snapshot
         id: snapshot
         if: steps.pending.outputs.blocked == 'false'
+        env:
+          GIT_AUTHOR_NAME: hilfialkaff
+          GIT_AUTHOR_EMAIL: hilfialkaff@users.noreply.github.com
         run: |
           result="$(bash scripts/sync-upstream.sh "$RUNNER_TEMP/cursor-plugins" HEAD "$GITHUB_WORKSPACE" origin)"
           printf '%s\n' "$result"
