@@ -103,10 +103,37 @@ fi
 changed=true
 if [ "$source_tree" = "$last_source_tree" ]; then changed=false; fi
 
-printf 'source_sha=%s\nsource_tree=%s\nupstream_tree=%s\nbranch_changed=%s\nchanged=%s\ninitialized=%s\n' \
-	"$source_sha" "$source_tree" "$upstream_tree" "$branch_changed" "$changed" "$initialized"
+daily_commit=false
+sync_date="${SYNC_DATE:-$(date -u +%Y-%m-%d)}"
+if [ "$changed" = false ] && [ -n "$push_remote" ] && [ "$current_branch" = "main" ]; then
+	if [[ ! "$sync_date" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+		printf 'sync date must use YYYY-MM-DD format\n' >&2
+		exit 64
+	fi
+	daily_branch="daily-sync-$sync_date"
+	daily_marker="| \`$daily_branch\` |"
+	daily_already_recorded=false
+	while IFS= read -r line; do
+		case "$line" in
+			*"$daily_marker"*) daily_already_recorded=true; break ;;
+		esac
+	done < "$target_repo/SYNC-LOG.md"
+	if [ "$daily_already_recorded" = false ]; then
+		printf '| %s | `%s` | `%s` | `%s` | no pstack changes |\n' \
+			"$sync_date" "$source_sha" "$source_tree" "$daily_branch" >> "$target_repo/SYNC-LOG.md"
+		git -C "$target_repo" add SYNC-LOG.md
+		git -C "$target_repo" commit --quiet -m "chore(sync): upstream sync done ${sync_date}"
+		git -C "$target_repo" push --quiet "$push_remote" "HEAD:refs/heads/$current_branch"
+		daily_commit=true
+	fi
+fi
+
+printf 'source_sha=%s\nsource_tree=%s\nupstream_tree=%s\nbranch_changed=%s\nchanged=%s\ninitialized=%s\ndaily_commit=%s\n' \
+	"$source_sha" "$source_tree" "$upstream_tree" "$branch_changed" "$changed" "$initialized" "$daily_commit"
 if [ "$changed" = false ]; then
-	if [ "$branch_changed" = true ]; then
+	if [ "$daily_commit" = true ]; then
+		printf 'summary=No pstack changes; recorded daily sync completion for %s\n' "$sync_date"
+	elif [ "$branch_changed" = true ]; then
 		printf 'summary=Repaired upstream branch to the pstack tree already recorded on main\n'
 	elif [ "$initialized" = true ]; then
 		printf 'summary=Initialized the upstream branch at the pstack tree already recorded on main\n'
