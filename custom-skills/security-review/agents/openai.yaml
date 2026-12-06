@@ -1,0 +1,6 @@
+interface:
+  display_name: Security Review
+  short_description: Review sensitive diffs for concrete security vulnerabilities.
+  default_prompt: Review the supplied diff. Report only verified findings with exact paths, line numbers, exploit paths, evidence, and concrete fixes.
+policy:
+  allow_implicit_invocation: false
