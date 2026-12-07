@@ -4,3 +4,4 @@
 | --- | --- | --- | --- | --- |
 | 2026-12-06 | `ab87fbc2134ca71833bfb23e44ac4cb398960053` | `defc4895e1ba72b7192d051a9560ee9d0c6ad363` | `upstream` | baseline imported at `e032373` |
 | 2026-12-06 | `ab87fbc2134ca71833bfb23e44ac4cb398960053` | `defc4895e1ba72b7192d051a9560ee9d0c6ad363` | `daily-sync-2026-12-06` | no pstack changes |
+| 2026-12-07 | `e47f6af1606775691aa53350127c70f156b16fd4` | `defc4895e1ba72b7192d051a9560ee9d0c6ad363` | `daily-sync-2026-12-07` | no pstack changes |
