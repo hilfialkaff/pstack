@@ -11,6 +11,12 @@ const root = resolve(process.cwd());
 const sourceRoot = join(root, "custom-skills");
 const checkOnly = process.argv.includes("--check");
 const targets = ["skills", ".agents/skills"];
+const supportFiles = [
+  {
+    source: "agents/comment-sicko.md",
+    targets: ["skills/no-comments/agents/comment-sicko.md"],
+  },
+];
 
 if (!existsSync(sourceRoot)) throw new Error("custom-skills/ does not exist");
 
@@ -88,11 +94,27 @@ for (const skill of skills) {
   }
 }
 
+for (const supportFile of supportFiles) {
+  const sourcePath = join(root, supportFile.source);
+  for (const target of supportFile.targets) {
+    const targetPath = join(root, target);
+    if (checkOnly) {
+      if (!existsSync(targetPath) || !readFileSync(sourcePath).equals(readFileSync(targetPath))) {
+        drift.push(target);
+      }
+      continue;
+    }
+    mkdirSync(dirname(targetPath), { recursive: true });
+    copyFileSync(sourcePath, targetPath);
+    copied += 1;
+  }
+}
+
 if (drift.length > 0) {
   process.stderr.write(`Custom skill targets are out of date:\n${drift.map((path) => `- ${path}`).join("\n")}\n`);
   process.exitCode = 1;
 } else if (checkOnly) {
-  process.stdout.write(`PASS: ${skills.length} custom skill(s) match Cursor, Codex, and Orca targets\n`);
+  process.stdout.write(`PASS: ${skills.length} custom skill(s) and ${supportFiles.length} support file(s) are compiled\n`);
 } else {
-  process.stdout.write(`Compiled ${copied} file(s) from ${skills.length} custom skill(s) to ${targets.length} targets\n`);
+  process.stdout.write(`Compiled ${copied} file(s) from ${skills.length} custom skill(s) and ${supportFiles.length} support file(s)\n`);
 }
