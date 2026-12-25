@@ -20,3 +20,4 @@
 | 2026-12-22 | `559923e0c8236ab1ca43d0ccf56a634248053548` | `defc4895e1ba72b7192d051a9560ee9d0c6ad363` | `daily-sync-2026-12-22` | no pstack changes |
 | 2026-12-23 | `48669ee2546d78385e7ef9373fa389050f03b910` | `defc4895e1ba72b7192d051a9560ee9d0c6ad363` | `daily-sync-2026-12-23` | no pstack changes |
 | 2026-12-24 | `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1` | `defc4895e1ba72b7192d051a9560ee9d0c6ad363` | `daily-sync-2026-12-24` | no pstack changes |
+| 2026-12-25 | `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1` | `defc4895e1ba72b7192d051a9560ee9d0c6ad363` | `daily-sync-2026-12-25` | no pstack changes |
